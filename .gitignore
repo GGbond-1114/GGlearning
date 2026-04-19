@@ -1,0 +1,57 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Obsidian local workspace/cache state
+.obsidian/
+
+# Vault-specific literature assets
+literature/pdfs/**
+!literature/pdfs/
+!literature/pdfs/.gitkeep
+literature/notes/**
+!literature/notes/
+!literature/notes/.gitkeep
+literature/reading-queue/**
+!literature/reading-queue/
+!literature/reading-queue/.gitkeep
+literature/_attachments/**
+!literature/_attachments/
+!literature/_attachments/.gitkeep
+literature/parsed/**
+!literature/parsed/
+!literature/parsed/.gitkeep
+
+# Project-specific research materials
+projects/**
+!projects/
+!projects/.gitkeep
+inbox/**
+!inbox/
+!inbox/.gitkeep
+
+# Knowledge cards are usually research-specific; remove these ignores if you want to publish a populated knowledge base
+knowledge/**
+!knowledge/
+!knowledge/**/
+!knowledge/**/.gitkeep
+
+# Generated archives and extracted parser artifacts
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Python/tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

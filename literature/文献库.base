@@ -1,0 +1,141 @@
+filters:
+  and:
+    - type == "literature"
+properties:
+  title:
+    displayName: 标题
+  authors:
+    displayName: 作者
+  year:
+    displayName: 年份
+  publication:
+    displayName: 期刊/会议
+  journal_impact_factor:
+    displayName: 影响因子
+  journal_tags:
+    displayName: 期刊标签
+  journal_ssci:
+    displayName: SSCI
+  journal_cas_partition:
+    displayName: 中科院分区
+  journal_ajg:
+    displayName: AJG
+  journal_fms:
+    displayName: FMS
+  journal_jci:
+    displayName: JCI
+  journal_esi:
+    displayName: ESI
+  journal_metadata_source:
+    displayName: 期刊元数据来源
+  journal_metadata_updated:
+    displayName: 期刊元数据更新
+  doi:
+    displayName: DOI
+  source_pdf:
+    displayName: PDF
+  parsed_source:
+    displayName: 解析来源
+  parsed_markdown:
+    displayName: 解析 Markdown
+  parsed_dir:
+    displayName: 解析目录
+  parsed_updated:
+    displayName: 解析日期
+  status:
+    displayName: 状态
+  priority:
+    displayName: 优先级
+  reading_level:
+    displayName: 阅读层级
+  topic:
+    displayName: 主题
+  keywords:
+    displayName: 关键词
+  theory:
+    displayName: 理论
+  method:
+    displayName: 方法类型
+  data:
+    displayName: 数据/样本
+  context:
+    displayName: 研究情境
+  abstract:
+    displayName: 摘要
+  research_question:
+    displayName: 研究问题
+  research_method:
+    displayName: 研究方法
+  research_results:
+    displayName: 研究结果
+  research_contribution:
+    displayName: 研究贡献
+  limitations:
+    displayName: 局限
+  future_research:
+    displayName: 未来研究
+  use_for_my_research:
+    displayName: 对我研究的用途
+  extraction_date:
+    displayName: 提取日期
+views:
+  - type: table
+    name: 文献总览
+    order:
+      - file.name
+      - title
+      - authors
+      - year
+      - publication
+      - journal_impact_factor
+      - journal_tags
+      - priority
+      - reading_level
+      - status
+      - topic
+      - research_question
+      - research_method
+      - research_results
+      - research_contribution
+      - use_for_my_research
+      - source_pdf
+      - parsed_source
+      - parsed_markdown
+  - type: table
+    name: 待读队列
+    filters:
+      or:
+        - status == "unread"
+        - status == "skimming"
+    order:
+      - file.name
+      - title
+      - year
+      - publication
+      - journal_impact_factor
+      - journal_tags
+      - priority
+      - topic
+      - abstract
+      - source_pdf
+      - parsed_source
+      - parsed_markdown
+  - type: table
+    name: 核心文献
+    filters:
+      and:
+        - priority == "P0"
+    order:
+      - file.name
+      - title
+      - authors
+      - year
+      - publication
+      - journal_impact_factor
+      - journal_tags
+      - theory
+      - method
+      - research_contribution
+      - use_for_my_research
+      - parsed_source
+      - parsed_markdown
